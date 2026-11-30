@@ -7,272 +7,854 @@
 <title>MedNexus | Laboratory Dashboard</title>
 
 <style>
-  * {
-    box-sizing: border-box;
-  }
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#164e63;color:white;padding:24px 32px}
+h1{margin:0;font-size:32px}
+header p{margin:5px 0 0}
+main{max-width:1500px;margin:30px auto;padding:20px}
+.dashboard{background:white;padding:24px;border-radius:12px;border:1px solid #cbd5e1;overflow-x:auto}
+h2,h3{color:#164e63}
+table{width:100%;border-collapse:collapse}
+th{background:#164e63;color:white;text-align:left;padding:14px}
+td{padding:14px;border-bottom:1px solid #cbd5e1}
+.row-red td{background:#fecaca}
+.row-yellow td{background:#fef08a}
+.row-green td{background:#dcfce7}
+tbody tr:hover td{filter:brightness(.96)}
+.critical,.delta{color:white;font-weight:bold;padding:5px 10px;border-radius:5px;display:inline-block}
+.critical{background:#b91c1c}
+.delta{background:#7e22ce}
+.stat,.tat-red{color:#991b1b;font-weight:bold}
+.tat-yellow{color:#854d0e;font-weight:bold}
+.tat-green{color:#166534;font-weight:bold}
+.notice{background:#e0f2fe;padding:12px;border-radius:6px;margin-bottom:20px}
+footer{text-align:center;padding:20px;color:#64748b;font-size:14px}
+button{font:inherit;cursor:pointer;border:1px solid #164e63;border-radius:6px;padding:10px 15px;background:white;color:#164e63;font-weight:600}
+button:hover{background:#e0f2fe}
+button:focus-visible{outline:3px solid #0284c7;outline-offset:3px}
+.link{border:0;background:transparent;padding:0;text-decoration:underline}
+.banner{background:#e0f2fe;border-radius:8px;padding:18px;margin:16px 0}
+.banner h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:2px solid #164e63;margin-bottom:20px}
+.tabs button[aria-selected=true]{background:#164e63;color:white}
+.panel{overflow-x:auto}
+label{display:block;font-weight:600;margin:12px 0}
+input,select,textarea{display:block;width:100%;padding:10px;border:1px solid #94a3b8;border-radius:5px;font:inherit;margin-top:5px}
+input[type=checkbox]{display:inline;width:auto}
+textarea{min-height:90px}
+.muted{color:#475569;font-size:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.actions button:disabled{opacity:.55;cursor:not-allowed}
+[hidden]{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 
-  body {
-    margin: 0;
-    font-family: system-ui, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
-  }
-
-  header {
-    background: #164e63;
-    color: white;
-    padding: 24px 32px;
-  }
-
-  header h1 {
-    margin: 0;
-    font-size: 32px;
-  }
-
-  header p {
-    margin: 5px 0 0;
-  }
-
-  main {
-    max-width: 1500px;
-    margin: 30px auto;
-    padding: 20px;
-  }
-
-  .dashboard {
-    background: white;
-    padding: 24px;
-    border-radius: 12px;
-    border: 1px solid #cbd5e1;
-    overflow-x: auto;
-  }
-
-  h2 {
-    color: #164e63;
-  }
-
-  table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  th {
-    background: #164e63;
-    color: white;
-    text-align: left;
-    padding: 14px;
-  }
-
-  td {
-    padding: 14px;
-    border-bottom: 1px solid #cbd5e1;
-  }
-
-  /* Full specimen row highlighting */
-
-  .row-red td {
-    background-color: #fecaca;
-  }
-
-  .row-yellow td {
-    background-color: #fef08a;
-  }
-
-  .row-green td {
-    background-color: #dcfce7;
-  }
-
-  tbody tr:hover td {
-    filter: brightness(0.96);
-  }
-
-  .critical {
-    color: #ffffff;
-    background: #b91c1c;
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 5px;
-  }
-
-  .delta {
-    color: #ffffff;
-    background: #7e22ce;
-    font-weight: bold;
-    padding: 5px 10px;
-    border-radius: 5px;
-  }
-
-  .stat {
-    color: #b91c1c;
-    font-weight: bold;
-  }
-
-  .tat-red {
-    color: #991b1b;
-    font-weight: bold;
-  }
-
-  .tat-yellow {
-    color: #854d0e;
-    font-weight: bold;
-  }
-
-  .tat-green {
-    color: #166534;
-    font-weight: bold;
-  }
-
-  .notice {
-    background: #e0f2fe;
-    padding: 12px;
-    border-radius: 6px;
-    margin-bottom: 20px;
-  }
-
-  footer {
-    text-align: center;
-    padding: 20px;
-    color: #64748b;
-    font-size: 14px;
-  }
- /* Automatically highlight entire specimen rows */
-
-tbody tr:has(.tat-red) td {
-  background-color: #fecaca !important;
-}
-
-tbody tr:has(.tat-yellow) td {
-  background-color: #fef08a !important;
-}
-
-tbody tr:has(.tat-green) td {
-  background-color: #dcfce7 !important;
-}
-
-/* Restore critical result highlighting */
-
-.critical {
-  background-color: #b91c1c;
-  color: white;
-  font-weight: bold;
-  padding: 5px 10px;
-  border-radius: 5px;
-}
+.prior-wrap{position:relative;display:inline-block}
+.prior-value{padding:0;border:0;border-radius:0;background:transparent;color:#164e63;text-decoration:underline dotted;text-underline-offset:4px;font-weight:600}
+.prior-tip{display:none;position:absolute;z-index:5;bottom:calc(100% + 5px);right:0;white-space:nowrap;background:#164e63;color:white;padding:7px 10px;border-radius:5px;font-size:13px;pointer-events:none}
+.prior-wrap:hover .prior-tip,.prior-wrap:focus-within .prior-tip{display:block}
+.panel td{padding:10px 14px}
 </style>
 </head>
 
 <body>
 
 <header>
-  <h1>MedNexus</h1>
-  <p>Laboratory Specimen Prioritization and Review</p>
+<h1>MedNexus</h1>
+<p>Laboratory Specimen Prioritization and Review</p>
 </header>
 
 <main>
 
-  <div class="notice">
-    Educational prototype — simulated laboratory data only.
-  </div>
+<div class="notice">
+Educational prototype — simulated laboratory data only.
+No clinical actions are transmitted.
+</div>
 
-  <section class="dashboard">
+<section class="dashboard" id="worklist">
 
-    <h2>Active Specimen Worklist</h2>
+<h2>Active Specimen Worklist</h2>
+<p>Specimens requiring laboratory review</p>
 
-    <p>Specimens requiring laboratory review</p>
+<table>
+<thead>
+<tr>
+<th>Patient</th>
+<th>MRN</th>
+<th>Specimen #</th>
+<th>Location</th>
+<th>Priority</th>
+<th>Ordered Tests</th>
+<th>Flags</th>
+<th>TAT</th>
+</tr>
+</thead>
+<tbody id="rows"></tbody>
+</table>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Patient</th>
-          <th>MRN</th>
-          <th>Specimen #</th>
-          <th>Location</th>
-          <th>Priority</th>
-          <th>Ordered Tests</th>
-          <th>Flags</th>
-          <th>TAT</th>
-        </tr>
-      </thead>
+<p>
+<strong>TAT Legend:</strong>
+🟢 Within limits |
+🟡 Approaching limit |
+🔴 Attention required
+</p>
 
-      <tbody>
+<p>
+<strong>Result Flags:</strong>
+HH = Critically High |
+LL = Critically Low |
+D = Delta Check
+</p>
 
-        <tr class="row-red">
-          <td>Curry, James</td>
-          <td>DEMO-001</td>
-          <td>260001</td>
-          <td>ER</td>
-          <td class="stat">STAT</td>
-          <td>CMP, Lipid</td>
-          <td>
-            <span class="critical">HH</span>
-          </td>
-          <td class="tat-red">🔴 55 min</td>
-        </tr>
+</section>
 
-        <tr class="row-yellow">
-          <td>Jackson, Stephen</td>
-          <td>DEMO-002</td>
-          <td>260002</td>
-          <td>ICU</td>
-          <td class="stat">STAT</td>
-          <td>CBC</td>
-          <td>
-            <span class="critical">LL</span>
-            <span class="delta">D</span>
-          </td>
-          <td class="tat-yellow">🟡 28 min</td>
-        </tr>
+<section class="dashboard" id="workspace" hidden>
 
-        <tr class="row-green">
-          <td>Smith, John</td>
-          <td>DEMO-003</td>
-          <td>260003</td>
-          <td>ER</td>
-          <td>Routine</td>
-          <td>Troponin</td>
-          <td>
-            <span class="critical">HH</span>
-          </td>
-          <td class="tat-green">🟢 12 min</td>
-        </tr>
+<button id="back">← Return to Worklist</button>
 
-        <tr class="row-green">
-          <td>Williams, Mary</td>
-          <td>DEMO-004</td>
-          <td>260004</td>
-          <td>Medical Floor</td>
-          <td>Routine</td>
-          <td>BMP</td>
-          <td>
-            <span class="delta">D</span>
-          </td>
-          <td class="tat-green">🟢 20 min</td>
-        </tr>
+<div class="banner" id="banner"></div>
 
-      </tbody>
-    </table>
+<div class="notice">
+Specimen held for simulated MLS review.
+All ordered panels remain together.
+</div>
 
-    <p>
-      <strong>TAT Legend:</strong>
-      🟢 Within limits |
-      🟡 Approaching limit |
-      🔴 Attention required
-    </p>
+<div class="tabs"
+role="tablist"
+aria-label="Patient workspace"
+id="tabs"></div>
 
-    <p>
-      <strong>Result Flags:</strong>
-      HH = Critically High |
-      LL = Critically Low |
-      D = Delta Check
-    </p>
+<div id="panels"></div>
 
-  </section>
+<div class="actions">
+<button disabled>Release Results</button>
+<button disabled>Reject Specimen</button>
+<button disabled>Request Recollection</button>
+</div>
 
+<p class="muted">
+Disposition controls are reserved for a future simulation.
+Drafts remain in this browser page only until refresh or closure.
+</p>
+
+</section>
 </main>
 
 <footer>
-  MedNexus | HL7 SMART on FHIR Educational Project
+MedNexus | HL7 SMART on FHIR Educational Project
 </footer>
 
+<script>
+
+const started = Date.now();
+
+// All identities, clinical values, diagnoses
+// and thresholds are fictional demo fixtures.
+
+const patients = [
+
+{
+id:'260001',
+name:'Curry, James',
+mrn:'DEMO-001',
+dob:'1970-06-15',
+location:'ER',
+priority:'STAT',
+tests:'CMP, Lipid',
+flags:['HH'],
+base:55,
+warn:25,
+limit:45,
+diagnosis:'Hypertension (simulated)',
+results:[
+['CMP','Sodium','140','mmol/L','136–145','139',''],
+['CMP','Potassium','6.8','mmol/L','3.5–5.1','4.2','HH'],
+['CMP','Chloride','102','mmol/L','98–107','101',''],
+['Lipid','Total cholesterol','180','mg/dL','<200','175','']
+]
+},
+
+{
+id:'260002',
+name:'Jackson, Stephen',
+mrn:'DEMO-002',
+dob:'1965-03-12',
+location:'ICU',
+priority:'STAT',
+tests:'CBC',
+flags:['LL','D'],
+base:28,
+warn:25,
+limit:45,
+diagnosis:'Anemia (simulated)',
+results:[
+['CBC','Hemoglobin','5.8','g/dL','13.5–17.5','10.2','LL D'],
+['CBC','WBC','8.2','10³/µL','4.0–11.0','7.9',''],
+['CBC','Platelets','190','10³/µL','150–400','205','']
+]
+},
+
+{
+id:'260003',
+name:'Smith, John',
+mrn:'DEMO-003',
+dob:'1980-08-20',
+location:'ER',
+priority:'Routine',
+tests:'Troponin',
+flags:['HH'],
+base:12,
+warn:25,
+limit:45,
+diagnosis:'Chest pain (simulated)',
+results:[
+['Troponin','Troponin I','250','ng/L','<34','12','HH']
+]
+},
+
+{
+id:'260004',
+name:'Williams, Mary',
+mrn:'DEMO-004',
+dob:'1975-02-10',
+location:'Medical Floor',
+priority:'Routine',
+tests:'BMP',
+flags:['D'],
+base:20,
+warn:45,
+limit:60,
+diagnosis:'Kidney disease (simulated)',
+results:[
+['BMP','Creatinine','2.1','mg/dL','0.6–1.2','0.9','D'],
+['BMP','Sodium','138','mmol/L','136–145','140',''],
+['BMP','Potassium','4.1','mmol/L','3.5–5.1','4.0','']
+]
+}
+
+];
+
+// Complete example laboratory panels
+
+const additional = {
+
+"CMP":[
+["CMP","CO2","25","mmol/L","22–29","24",""],
+["CMP","BUN","18","mg/dL","7–20","17",""],
+["CMP","Creatinine","1.0","mg/dL","0.7–1.3","0.9",""],
+["CMP","Glucose","95","mg/dL","70–99","92",""],
+["CMP","Calcium","9.2","mg/dL","8.6–10.2","9.1",""],
+["CMP","Total protein","7.0","g/dL","6.0–8.3","7.1",""],
+["CMP","Albumin","4.1","g/dL","3.5–5.0","4.0",""],
+["CMP","Total bilirubin","0.6","mg/dL","0.2–1.2","0.5",""],
+["CMP","ALP","78","U/L","40–129","80",""],
+["CMP","AST","22","U/L","10–40","21",""],
+["CMP","ALT","24","U/L","7–56","23",""]
+],
+
+"Lipid":[
+["Lipid","HDL cholesterol","50","mg/dL","≥40","49",""],
+["Lipid","LDL cholesterol (calculated)","106","mg/dL","<100","102",""],
+["Lipid","Triglycerides","120","mg/dL","<150","120",""]
+],
+
+"CBC":[
+["CBC","RBC","2.1","10⁶/µL","4.5–5.9","3.6",""],
+["CBC","Hematocrit","18","%","41–53","31","LL"],
+["CBC","MCV","86","fL","80–100","86",""],
+["CBC","MCH","27.6","pg","27–33","28.3",""],
+["CBC","MCHC","32.2","g/dL","32–36","32.9",""],
+["CBC","RDW","14","%","11.5–14.5","13.5",""],
+["CBC","MPV","9.5","fL","7.5–12","9.4",""]
+],
+
+"BMP":[
+["BMP","Chloride","103","mmol/L","98–107","102",""],
+["BMP","CO2","24","mmol/L","22–29","25",""],
+["BMP","BUN","19","mg/dL","7–20","16",""],
+["BMP","Glucose","96","mg/dL","70–99","93",""],
+["BMP","Calcium","9.1","mg/dL","8.6–10.2","9.2",""]
+]
+
+};
+
+for(const p of patients){
+p.results = p.tests.split(', ').flatMap(panel=>[
+...p.results.filter(r=>r[0]===panel),
+...(additional[panel]??[])
+]);
+}
+
+const $ = id=>document.getElementById(id);
+
+const esc = s=>String(s??'').replace(
+/[&<>"']/g,
+c=>({
+'&':'&amp;',
+'<':'&lt;',
+'>':'&gt;',
+'"':'&quot;',
+"'":'&#39;'
+}[c])
+);
+
+const tabs = [
+'Results',
+'History',
+'Diagnosis',
+'Notification',
+'Comments'
+];
+
+let selected = null;
+let active = 'Results';
+
+const drafts = {};
+
+// Turnaround time calculations
+
+const elapsed = p=>
+p.base+Math.floor((Date.now()-started)/60000);
+
+const color = p=>
+elapsed(p)>=p.limit?'red':
+elapsed(p)>=p.warn?'yellow':'green';
+
+const tat = p=>
+`${{red:'🔴',yellow:'🟡',green:'🟢'}[color(p)]} ${elapsed(p)} min`;
+
+const date = d=>new Date(d).toLocaleString();
+
+const receipt = p=>started-p.base*60000;
+
+const prior = p=>receipt(p)-86400000;
+
+const age = p=>{
+const now = new Date();
+const b = new Date(p.dob+'T00:00:00');
+
+return now.getFullYear()-b.getFullYear()-(
+now.getMonth()<b.getMonth()||
+(now.getMonth()===b.getMonth()&&now.getDate()<b.getDate())
+?1:0
+);
+};
+
+const badges = f=>f.filter(Boolean).map(x=>
+`<span class="${x==='D'?'delta':'critical'}">${esc(x)}</span>`
+).join(' ');
+
+// Active specimen worklist
+
+function renderRows(){
+
+const urgent = p=>
+p.priority==='STAT'||p.location==='ER'?1:0;
+
+const ordered = [...patients].sort(
+(a,b)=>urgent(b)-urgent(a)||elapsed(b)-elapsed(a)
+);
+
+$('rows').innerHTML = ordered.map(p=>`
+
+<tr class="row-${color(p)}">
+
+<td>
+<button class="link" data-open="${p.id}">
+${p.name}
+</button>
+</td>
+
+<td>${p.mrn}</td>
+
+<td>
+<button class="link" data-open="${p.id}">
+${p.id}
+</button>
+</td>
+
+<td>${p.location}</td>
+
+<td class="${p.priority==='STAT'?'stat':''}">
+${p.priority}
+</td>
+
+<td>${p.tests}</td>
+
+<td>${badges(p.flags)}</td>
+
+<td class="tat-${color(p)}">${tat(p)}</td>
+
+</tr>
+
+`).join('');
+
+}
+
+// Reusable tables and documentation fields
+
+function table(headers,rows){
+
+return `
+<table>
+<thead>
+<tr>
+${headers.map(x=>`<th>${esc(x)}</th>`).join('')}
+</tr>
+</thead>
+<tbody>
+${rows.map(r=>`
+<tr>
+${r.map(x=>`<td>${x}</td>`).join('')}
+</tr>
+`).join('')}
+</tbody>
+</table>
+`;
+
+}
+
+function field(label,key,type='text'){
+
+return `
+<label>
+${label}
+<input data-field="${key}" type="${type}">
+</label>
+`;
+
+}
+
+function notes(label,key){
+
+return `
+<label>
+${label}
+<textarea data-field="${key}"></textarea>
+</label>
+`;
+
+}
+
+// Single patient workspace
+
+function openPatient(id){
+
+selected = patients.find(p=>p.id===id);
+
+if(!selected)return;
+
+const p = selected;
+
+drafts[id]??={};
+
+$('worklist').hidden=true;
+$('workspace').hidden=false;
+
+// Persistent patient identification banner
+
+$('banner').innerHTML=`
+
+<div class="top">
+<h2>${p.name}</h2>
+<strong id="liveTat"></strong>
+</div>
+
+<div class="grid">
+
+<div><b>MRN:</b> ${p.mrn}</div>
+<div><b>DOB:</b> ${p.dob}</div>
+<div><b>Age:</b> ${age(p)}</div>
+<div><b>SSN:</b> XXX-XX-0000 (demo)</div>
+<div><b>Specimen #:</b> ${p.id}</div>
+<div><b>Location:</b> ${p.location}</div>
+<div><b>Priority:</b> ${p.priority}</div>
+<div><b>Received:</b> ${date(receipt(p))}</div>
+<div><b>Ordered tests:</b> ${p.tests}</div>
+<div><b>Flags:</b> ${badges(p.flags)}</div>
+
+</div>
+
+`;
+
+// Workspace navigation
+
+$('tabs').innerHTML=tabs.map(t=>`
+
+<button
+role="tab"
+id="tab-${t}"
+aria-controls="panel-${t}"
+data-tab="${t}">
+${t}
+</button>
+
+`).join('');
+
+// Previous result with date/time tooltip
+
+const previousCell = r=>r[5]===''?'—':`
+
+<span class="prior-wrap">
+
+<button
+type="button"
+class="prior-value"
+aria-label="Previous ${esc(r[1])}: ${esc(r[5])} ${esc(r[3])}; ${esc(date(prior(p)))}"
+onclick="this.focus()">
+${esc(r[5])}
+</button>
+
+<span class="prior-tip" aria-hidden="true">
+${esc(date(prior(p)))}
+</span>
+
+</span>
+
+`;
+
+// Complete results grouped by panel
+
+const results = p.tests.split(', ').map(panel=>
+
+'<h3>'+esc(panel)+'</h3>'+
+
+table(
+[
+'Analyte',
+'Current result',
+'Units',
+'Reference range',
+'Previous result',
+'Flags'
+],
+
+p.results
+.filter(r=>r[0]===panel)
+.map(r=>[
+...r.slice(1,5).map(esc),
+previousCell(r),
+badges(r[6].split(' '))
+])
+)
+
+).join('');
+
+// Repeat testing appears only when performed
+
+const repeats = (p.repeats??[]).filter(
+r=>r.value!=null&&r.value!==''
+);
+
+const repeatSection = repeats.length?
+
+'<h3>Repeat testing — current specimen</h3>'+
+
+table(
+['Panel','Analyte','Repeat result','Units','Date/time'],
+
+repeats.map(r=>[
+r.panel,
+r.analyte,
+r.value,
+r.units,
+date(r.time)
+].map(esc))
+)
+
+:'';
+
+// Historical laboratory results
+
+const history = table(
+
+['Panel','Analyte','Previous result','Units','Date/time'],
+
+p.results.map(r=>[
+r[0],
+r[1],
+r[5],
+r[3],
+date(prior(p))
+].map(esc))
+
+);
+
+// Workspace tab content
+
+const content = {
+
+Results:
+
+'<h3>Current specimen results</h3>'+
+'<p class="muted">Simulated example panels; hover, focus or tap a previous result to see its date and time.</p>'+
+results+
+repeatSection,
+
+History:
+
+'<h3>Historical laboratory results</h3>'+
+history,
+
+Diagnosis:
+
+`<h3>Clinical information</h3>
+<p>${esc(p.diagnosis)}</p>
+<p class="muted">Fictional diagnosis; no live chart connection.</p>`,
+
+Notification:
+
+'<h3>Critical result communication — draft</h3>'+
+
+field('Recipient name','recipient')+
+
+`<label>
+Recipient role
+<select data-field="role">
+<option value="">Select role</option>
+<option>Nurse</option>
+<option>Provider</option>
+<option>Other</option>
+</select>
+</label>`+
+
+field(
+'Notification date and time',
+'notificationTime',
+'datetime-local'
+)+
+
+field('MLS name','mls')+
+
+`<label>
+<input type="checkbox" data-field="readback">
+Read-back confirmed
+</label>`+
+
+notes('Communication notes / attempts','communication'),
+
+Comments:
+
+'<h3>Specimen investigation — draft</h3>'+
+
+notes('Investigation comments','comments')+
+
+`<label>
+Rejection reason (if applicable)
+<select data-field="reason">
+<option value="">None selected</option>`+
+
+[
+'QNS',
+'CLOTTED',
+'HEM',
+'CONTAM',
+'MISLABEL',
+'UNLABEL',
+'WRONGTUBE',
+'LEAK',
+'STABILITY',
+'OTHER'
+].map(x=>`<option>${x}</option>`).join('')+
+
+'</select></label>'+
+
+notes(
+'Rejection details (required for OTHER when disposition is implemented)',
+'rejectionDetails'
+)+
+
+`<label>
+Recollection needed?
+<select data-field="recollection">
+<option value="">Not determined</option>
+<option>Yes</option>
+<option>No</option>
+</select>
+</label>`+
+
+field('Recollection contact','recollectionContact')+
+
+field(
+'Recollection contact date/time',
+'recollectionTime',
+'datetime-local'
+)
+
+};
+
+// Display tab content without opening another window
+
+$('panels').innerHTML=tabs.map(t=>`
+
+<section
+class="panel"
+role="tabpanel"
+id="panel-${t}"
+aria-labelledby="tab-${t}">
+
+${content[t]}
+
+</section>
+
+`).join('');
+
+// Restore unfinished documentation
+
+$('panels').querySelectorAll('[data-field]').forEach(el=>{
+
+const v = drafts[id][el.dataset.field];
+
+if(el.type==='checkbox'){
+el.checked=!!v;
+}else{
+el.value=v??'';
+}
+
+});
+
+switchTab('Results');
+updateTat();
+$('back').focus();
+
+}
+
+// Switch tabs within the same workspace
+
+function switchTab(t){
+
+active=t;
+
+tabs.forEach(x=>{
+
+$('tab-'+x).setAttribute(
+'aria-selected',
+String(x===t)
+);
+
+$('tab-'+x).tabIndex=x===t?0:-1;
+
+$('panel-'+x).hidden=x!==t;
+
+});
+
+}
+
+// Update running specimen TAT
+
+function updateTat(){
+
+if(selected){
+
+const el = $('liveTat');
+
+el.className='tat-'+color(selected);
+
+el.textContent='TAT: '+tat(selected);
+
+}
+
+}
+
+// Patient selection
+
+$('rows').addEventListener('click',e=>{
+
+const b=e.target.closest('[data-open]');
+
+if(b)openPatient(b.dataset.open);
+
+});
+
+// Tab selection
+
+$('tabs').addEventListener('click',e=>{
+
+const b=e.target.closest('[data-tab]');
+
+if(b)switchTab(b.dataset.tab);
+
+});
+
+// Keyboard navigation
+
+$('tabs').addEventListener('keydown',e=>{
+
+let i=tabs.indexOf(active);
+
+if(e.key==='ArrowRight'){
+i=(i+1)%tabs.length;
+}else if(e.key==='ArrowLeft'){
+i=(i+tabs.length-1)%tabs.length;
+}else if(e.key==='Home'){
+i=0;
+}else if(e.key==='End'){
+i=tabs.length-1;
+}else{
+return;
+}
+
+e.preventDefault();
+
+switchTab(tabs[i]);
+
+$('tab-'+tabs[i]).focus();
+
+});
+
+// Preserve documentation during the browser session
+
+$('panels').addEventListener('input',e=>{
+
+const el=e.target;
+
+if(selected&&el.dataset.field){
+
+drafts[selected.id][el.dataset.field]=
+el.type==='checkbox'?el.checked:el.value;
+
+}
+
+});
+
+// Return to active specimen worklist
+
+$('back').addEventListener('click',()=>{
+
+const id=selected.id;
+
+selected=null;
+
+$('workspace').hidden=true;
+$('worklist').hidden=false;
+
+renderRows();
+
+$('rows').querySelector(
+`[data-open="${id}"]`
+)?.focus();
+
+});
+
+// Initialize dashboard
+
+renderRows();
+
+setInterval(()=>{
+
+if(selected){
+
+updateTat();
+
+}else if(!$('rows').contains(document.activeElement)){
+
+renderRows();
+
+}
+
+},1000);
+
+</script>
 </body>
 </html>

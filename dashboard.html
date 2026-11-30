@@ -65,38 +65,38 @@
 
   td {
     padding: 14px;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid #cbd5e1;
   }
 
-  .row-red {
-  background-color: #fee2e2;
-}
+  /* Full specimen row highlighting */
 
-.row-yellow {
-  background-color: #fef9c3;
-}
+  .row-red td {
+    background-color: #fecaca;
+  }
 
-.row-green {
-  background-color: #dcfce7;
-}
+  .row-yellow td {
+    background-color: #fef08a;
+  }
 
-tbody tr:hover {
-  filter: brightness(0.96);
-  cursor: pointer;
-}
+  .row-green td {
+    background-color: #dcfce7;
+  }
+
+  tbody tr:hover td {
+    filter: brightness(0.96);
   }
 
   .critical {
-    color: #b91c1c;
-    background: #fee2e2;
+    color: #ffffff;
+    background: #b91c1c;
     font-weight: bold;
     padding: 5px 10px;
     border-radius: 5px;
   }
 
   .delta {
-    color: #6b21a8;
-    background: #f3e8ff;
+    color: #ffffff;
+    background: #7e22ce;
     font-weight: bold;
     padding: 5px 10px;
     border-radius: 5px;
@@ -108,7 +108,7 @@ tbody tr:hover {
   }
 
   .tat-red {
-    color: #b91c1c;
+    color: #991b1b;
     font-weight: bold;
   }
 
@@ -118,7 +118,7 @@ tbody tr:hover {
   }
 
   .tat-green {
-    color: #15803d;
+    color: #166534;
     font-weight: bold;
   }
 
@@ -173,18 +173,20 @@ tbody tr:hover {
 
       <tbody>
 
-        <tr>
+        <tr class="row-red">
           <td>Curry, James</td>
           <td>DEMO-001</td>
           <td>260001</td>
           <td>ER</td>
           <td class="stat">STAT</td>
           <td>CMP, Lipid</td>
-          <td><span class="critical">HH</span></td>
+          <td>
+            <span class="critical">HH</span>
+          </td>
           <td class="tat-red">🔴 55 min</td>
         </tr>
 
-        <tr>
+        <tr class="row-yellow">
           <td>Jackson, Stephen</td>
           <td>DEMO-002</td>
           <td>260002</td>
@@ -198,25 +200,29 @@ tbody tr:hover {
           <td class="tat-yellow">🟡 28 min</td>
         </tr>
 
-        <tr>
+        <tr class="row-green">
           <td>Smith, John</td>
           <td>DEMO-003</td>
           <td>260003</td>
           <td>ER</td>
           <td>Routine</td>
           <td>Troponin</td>
-          <td><span class="critical">HH</span></td>
+          <td>
+            <span class="critical">HH</span>
+          </td>
           <td class="tat-green">🟢 12 min</td>
         </tr>
 
-        <tr>
+        <tr class="row-green">
           <td>Williams, Mary</td>
           <td>DEMO-004</td>
           <td>260004</td>
           <td>Medical Floor</td>
           <td>Routine</td>
           <td>BMP</td>
-          <td><span class="delta">D</span></td>
+          <td>
+            <span class="delta">D</span>
+          </td>
           <td class="tat-green">🟢 20 min</td>
         </tr>
 
@@ -228,6 +234,13 @@ tbody tr:hover {
       🟢 Within limits |
       🟡 Approaching limit |
       🔴 Attention required
+    </p>
+
+    <p>
+      <strong>Result Flags:</strong>
+      HH = Critically High |
+      LL = Critically Low |
+      D = Delta Check
     </p>
 
   </section>

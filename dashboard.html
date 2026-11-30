@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MedNexus | Laboratory Dashboard</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+  }
+
+  header {
+    background: #164e63;
+    color: white;
+    padding: 24px 32px;
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 32px;
+  }
+
+  header p {
+    margin: 5px 0 0;
+  }
+
+  main {
+    max-width: 1500px;
+    margin: 30px auto;
+    padding: 20px;
+  }
+
+  .dashboard {
+    background: white;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #cbd5e1;
+    overflow-x: auto;
+  }
+
+  h2 {
+    color: #164e63;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    background: #164e63;
+    color: white;
+    text-align: left;
+    padding: 14px;
+  }
+
+  td {
+    padding: 14px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  tbody tr:hover {
+    background: #f0f9ff;
+  }
+
+  .critical {
+    color: #b91c1c;
+    background: #fee2e2;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+  }
+
+  .delta {
+    color: #6b21a8;
+    background: #f3e8ff;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 5px;
+  }
+
+  .stat {
+    color: #b91c1c;
+    font-weight: bold;
+  }
+
+  .tat-red {
+    color: #b91c1c;
+    font-weight: bold;
+  }
+
+  .tat-yellow {
+    color: #854d0e;
+    font-weight: bold;
+  }
+
+  .tat-green {
+    color: #15803d;
+    font-weight: bold;
+  }
+
+  .notice {
+    background: #e0f2fe;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 14px;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>MedNexus</h1>
+  <p>Laboratory Specimen Prioritization and Review</p>
+</header>
+
+<main>
+
+  <div class="notice">
+    Educational prototype — simulated laboratory data only.
+  </div>
+
+  <section class="dashboard">
+
+    <h2>Active Specimen Worklist</h2>
+
+    <p>Specimens requiring laboratory review</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>MRN</th>
+          <th>Specimen #</th>
+          <th>Location</th>
+          <th>Priority</th>
+          <th>Ordered Tests</th>
+          <th>Flags</th>
+          <th>TAT</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>Curry, James</td>
+          <td>DEMO-001</td>
+          <td>260001</td>
+          <td>ER</td>
+          <td class="stat">STAT</td>
+          <td>CMP, Lipid</td>
+          <td><span class="critical">HH</span></td>
+          <td class="tat-red">🔴 55 min</td>
+        </tr>
+
+        <tr>
+          <td>Jackson, Stephen</td>
+          <td>DEMO-002</td>
+          <td>260002</td>
+          <td>ICU</td>
+          <td class="stat">STAT</td>
+          <td>CBC</td>
+          <td>
+            <span class="critical">LL</span>
+            <span class="delta">D</span>
+          </td>
+          <td class="tat-yellow">🟡 28 min</td>
+        </tr>
+
+        <tr>
+          <td>Smith, John</td>
+          <td>DEMO-003</td>
+          <td>260003</td>
+          <td>ER</td>
+          <td>Routine</td>
+          <td>Troponin</td>
+          <td><span class="critical">HH</span></td>
+          <td class="tat-green">🟢 12 min</td>
+        </tr>
+
+        <tr>
+          <td>Williams, Mary</td>
+          <td>DEMO-004</td>
+          <td>260004</td>
+          <td>Medical Floor</td>
+          <td>Routine</td>
+          <td>BMP</td>
+          <td><span class="delta">D</span></td>
+          <td class="tat-green">🟢 20 min</td>
+        </tr>
+
+      </tbody>
+    </table>
+
+    <p>
+      <strong>TAT Legend:</strong>
+      🟢 Within limits |
+      🟡 Approaching limit |
+      🔴 Attention required
+    </p>
+
+  </section>
+
+</main>
+
+<footer>
+  MedNexus | HL7 SMART on FHIR Educational Project
+</footer>
+
+</body>
+</html>

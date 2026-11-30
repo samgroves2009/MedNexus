@@ -1,1 +1,268 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>MedNexus | IPS Patient Selection</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/fhirclient@3.0.1/bundle/fhir-client.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      background: #f1f5f9;
+      color: #1e293b;
+      font-family: system-ui, sans-serif;
+    }
+
+    header {
+      background: #164e63;
+      color: white;
+      padding: 24px 32px;
+    }
+
+    header h1 {
+      margin: 0;
+    }
+
+    main {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 30px;
+      background: white;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+    }
+
+    h2 {
+      color: #164e63;
+    }
+
+    button {
+      background: #164e63;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 12px 20px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    a {
+      color: #164e63;
+    }
+
+    .notice {
+      background: #e0f2fe;
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+    }
+
+    .error {
+      color: #b91c1c;
+    }
+
+    footer {
+      text-align: center;
+      color: #64748b;
+      padding: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>MedNexus</h1>
+  <p>International Patient Summary</p>
+</header>
+
+<main>
+
+  <div class="notice">
+    Educational prototype — synthetic patient data only.
+  </div>
+
+  <h2>Choose a patient</h2>
+
+  <p>
+    Select a sample patient from the SMART on FHIR
+    sandbox to generate an International Patient Summary.
+  </p>
+
+  <button id="browse" type="button">
+    Browse patients
+  </button>
+
+  <p id="status" role="status"></p>
+  <p id="error" class="error" role="alert"></p>
+
+  <p>
+    <a href="../dashboard.html">
+      Return to MedNexus Dashboard
+    </a>
+  </p>
+
+</main>
+
+<footer>
+  MedNexus | HL7 SMART on FHIR R4 Educational Project
+</footer>
+
+<script>
+
+  const pickerOrigin =
+    "https://patient-browser.smarthealthit.org";
+
+  const browse = document.getElementById("browse");
+  const status = document.getElementById("status");
+  const error = document.getElementById("error");
+
+  browse.addEventListener("click", choosePatient);
+
+  function choosePatient() {
+
+    error.textContent = "";
+
+    const popup = window.open(
+      pickerOrigin + "/index.html?config=r4",
+      "patient-picker",
+      "width=1000,height=700"
+    );
+
+    if (!popup) {
+      error.textContent =
+        "Please allow popups for this site and try again.";
+      return;
+    }
+
+    browse.disabled = true;
+
+    status.textContent =
+      "Select one patient and click Submit.";
+
+    function cleanup() {
+      window.removeEventListener("message", onMessage);
+      clearInterval(watch);
+      browse.disabled = false;
+    }
+
+    function onMessage(event) {
+
+      if (
+        event.origin !== pickerOrigin ||
+        event.source !== popup ||
+        !event.data
+      ) {
+        return;
+      }
+
+      if (event.data.type === "ready") {
+
+        popup.postMessage({
+          type: "config",
+          data: {
+            submitStrategy: "manual",
+            outputMode: "id-list"
+          }
+        }, pickerOrigin);
+
+        return;
+      }
+
+      if (event.data.type === "close") {
+        cleanup();
+        popup.close();
+        status.textContent = "No patient selected.";
+        return;
+      }
+
+      if (event.data.type !== "result") {
+        return;
+      }
+
+      const patientId = String(
+        event.data.data || ""
+      ).split(",")[0].trim();
+
+      cleanup();
+      popup.close();
+
+      if (!patientId) {
+        status.textContent = "No patient selected.";
+        return;
+      }
+
+      authorize(patientId);
+    }
+
+    const watch = setInterval(function () {
+      if (popup.closed) {
+        cleanup();
+        status.textContent = "Patient browser closed.";
+      }
+    }, 500);
+
+    window.addEventListener("message", onMessage);
+  }
+
+  async function authorize(patientId) {
+
+    status.textContent =
+      "Connecting to the SMART on FHIR sandbox...";
+
+    browse.disabled = true;
+
+    const launchOptions = [
+      3, patientId, "", "AUTO",
+      1, 0, 0,
+      "", "", "", "", "", "", "",
+      0, 1, ""
+    ];
+
+    const sandboxIss =
+      "https://launch.smarthealthit.org/v/r4/sim/" +
+      btoa(JSON.stringify(launchOptions))
+        .replace(/=+$/g, "")
+        .replace(/\+/g, "-")
+        .replace(/\//g, "_") +
+      "/fhir";
+
+    try {
+
+      await FHIR.oauth2.authorize({
+
+        clientId: "my_web_app",
+
+        scope: "launch/patient openid fhirUser patient/Patient.read patient/AllergyIntolerance.read patient/Condition.read patient/MedicationRequest.read patient/Immunization.read patient/Observation.read",
+
+        redirectUri: "../ips.html",
+
+        iss: sandboxIss
+
+      });
+
+    } catch (err) {
+
+      error.textContent =
+        err.message || String(err);
+
+      browse.disabled = false;
+      status.textContent = "";
+    }
+  }
+
+</script>
+
+</body>
+</html>
+

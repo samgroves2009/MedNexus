@@ -55,6 +55,12 @@ textarea{min-height:90px}
 .prior-tip{display:none;position:absolute;z-index:5;bottom:calc(100% + 5px);right:0;white-space:nowrap;background:#164e63;color:white;padding:7px 10px;border-radius:5px;font-size:13px;pointer-events:none}
 .prior-wrap:hover .prior-tip,.prior-wrap:focus-within .prior-tip{display:block}
 .panel td{padding:10px 14px}
+
+.app-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.app-nav a{display:inline-block;padding:10px 16px;border:1px solid #bae6fd;border-radius:6px;color:white;text-decoration:none;font-weight:600}
+.app-nav a[aria-current="page"]{background:white;color:#164e63}
+.app-nav a:hover{background:#e0f2fe;color:#164e63}
+.app-nav a:focus-visible{outline:3px solid #bae6fd;outline-offset:3px}
 </style>
 </head>
 
@@ -63,6 +69,10 @@ textarea{min-height:90px}
 <header>
 <h1>MedNexus</h1>
 <p>Laboratory Specimen Prioritization and Review</p>
+<nav class="app-nav" aria-label="MedNexus navigation">
+  <a href="dashboard.html" aria-current="page">Laboratory Worklist</a>
+  <a href="launch/ips-launch.html">International Patient Summary (IPS)</a>
+</nav>
 </header>
 
 <main>

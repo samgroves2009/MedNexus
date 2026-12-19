@@ -166,16 +166,42 @@
         if (cameBackFromAuth) showError(error);
       });
 
+    function clearPatientView() {
+      summary = null;
+
+      document.getElementById("record").hidden = true;
+      document.getElementById("signed-out").hidden = false;
+
+      ["identity", "problems", "allergies", "medications",
+       "immunizations", "results", "share-status", "qr",
+       "error"].forEach(function (id) {
+        document.getElementById(id).textContent = "";
+      });
+
+      document.getElementById("share-link").value = "";
+      document.getElementById("share-link").hidden = true;
+      document.getElementById("qr").style.display = "none";
+    }
+
     document.getElementById("sign-out")
       .addEventListener("click", function (event) {
-
         event.preventDefault();
 
+        clearPatientView();
         sessionStorage.clear();
 
-        location.href = "./launch/ips-launch.html";
-
+        location.replace("./launch/ips-launch.html");
       });
+
+    window.addEventListener("pagehide", clearPatientView);
+
+    window.addEventListener("pageshow", function (event) {
+      if (event.persisted) {
+        clearPatientView();
+        location.reload();
+      }
+    });
+
 
     document.getElementById("share")
       .addEventListener("click", function () {
